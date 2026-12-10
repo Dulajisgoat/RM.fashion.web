@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome to Fashion</title>
+<meta name="claude:search" content="Full-screen brand intro page for a fashion label. It shows the words Welcome to, a logo placeholder and the word FASHION, revealed letter by letter. Scrolling down makes the letters leave one by one and then opens the next section. Minimal, typographic, black and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f4f2;
+  --fg: #151515;
+  --muted: #7b7b78;
+  --line: #c9c9c5;
+  --font: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101010; --fg: #f1f1ef; --muted: #8d8d89; --line: #3a3a38;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101010; --fg: #f1f1ef; --muted: #8d8d89; --line: #3a3a38;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); background: var(--bg); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font); -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; height: 100%; }
+
+/* ---------- Intro ---------- */
+#intro {
+  position: fixed; inset: 0; z-index: 10;
+  height: 100dvh; width: 100%;
+  background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(0.75rem, 3.5dvh, 2rem);
+  padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 6vw calc(env(safe-area-inset-bottom, 0px) + 4.5rem);
+  text-align: center;
+  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+}
+#intro.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.line {
+  font-family: var(--font); font-weight: 500; line-height: 1;
+  display: flex; justify-content: center; flex-wrap: nowrap; white-space: nowrap;
+}
+.welcome {
+  font-size: clamp(0.95rem, min(4.2vw, 3.2dvh), 1.6rem);
+  letter-spacing: 0.28em; padding-left: 0.28em;
+}
+.fashion {
+  font-size: clamp(2rem, min(10vw, 13dvh), 7rem);
+  letter-spacing: 0.3em; padding-left: 0.3em;
+}
+.ch { display: inline-block; }
+.sp { display: inline-block; width: 0.7em; }
+
+/* logo slot (RM.png) */
+.logo {
+  display: flex; align-items: center; justify-content: center;
+  width: min(86vw, 640px); height: min(48dvh, 420px);
+}
+.logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.logo.missing {
+  border: 2px solid var(--fg); color: var(--fg);
+  font-size: clamp(1.1rem, 3.2vw, 1.6rem); font-weight: 600; letter-spacing: 0.2em;
+  padding: 1.5rem; text-align: center;
+}
+.logo.missing img { display: none; }
+.logo .ph { display: none; }
+.logo.missing .ph { display: block; }
+
+/* letter-by-letter motion: one orchestrated moment */
+.it {
+  opacity: 0; transform: translateY(45%);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#intro.in .it { opacity: 1; transform: none; }
+#intro.out .it {
+  opacity: 0; transform: translateY(-60%);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.6, 0, 0.8, 0.4);
+}
+
+/* scroll cue */
+.cue {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  background: none; border: 0; padding: 0.5rem 1rem; cursor: pointer;
+  color: var(--muted); font: 400 0.8rem var(--font); letter-spacing: 0.2em;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  opacity: 0; transition: opacity 0.6s ease 0.3s;
+}
+#intro.ready .cue { opacity: 1; }
+#intro.out .cue { opacity: 0; transition-delay: 0s; }
+.cue:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.cue i { display: block; width: 1px; height: 2rem; background: var(--line); position: relative; overflow: hidden; }
+.cue i::after {
+  content: ""; position: absolute; left: 0; top: -50%; width: 1px; height: 50%;
+  background: var(--fg); animation: drip 1.8s ease-in-out infinite;
+}
+@keyframes drip { to { top: 100%; } }
+
+/* ---------- Next section (placeholder) ---------- */
+#next {
+  min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  padding: 2rem 6vw; text-align: center; color: var(--muted);
+  font-size: 1rem; letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .it, #intro.out .it { transition-duration: 0.01s; transition-delay: 0s !important; transform: none; }
+  .cue i::after { animation: none; }
+}
+</style>
+</head>
+<body class="locked">
+
+<section id="intro" aria-label="Intro">
+  <div class="line welcome" id="l1"></div>
+  <div class="logo it" id="logo">
+    <img src="RM.png" alt="Brand logo">
+    <span class="ph">RM.png</span>
+  </div>
+  <div class="line fashion" id="l2"></div>
+  <button class="cue" id="cue" type="button" aria-label="Scroll down to continue">
+    Scroll <i></i>
+  </button>
+</section>
+
+<main id="next">
+  <p>Next section goes here.</p>
+</main>
+
+<script>
+(function () {
+  var intro = document.getElementById('intro');
+  var logo = document.getElementById('logo');
+  var items = [];
+  var STEP = 55;
+
+  function split(el, text) {
+    el.setAttribute('aria-label', text);
+    for (var i = 0; i < text.length; i++) {
+      var s = document.createElement('span');
+      s.setAttribute('aria-hidden', 'true');
+      if (text[i] === ' ') { s.className = 'sp'; }
+      else { s.className = 'ch it'; s.textContent = text[i]; items.push(s); }
+      el.appendChild(s);
+    }
+  }
+
+  split(document.getElementById('l1'), 'Welcome to');
+  items.push(logo);
+  split(document.getElementById('l2'), 'FASHION');
+  items.forEach(function (el, i) { el.style.transitionDelay = (i * STEP) + 'ms'; });
+
+  var img = logo.querySelector('img');
+  img.addEventListener('error', function () { logo.classList.add('missing'); });
+
+  var total = items.length * STEP;
+  var ready = false, started = false;
+
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { intro.classList.add('in'); });
+  });
+  setTimeout(function () { ready = true; intro.classList.add('ready'); }, total + 700);
+
+  function leave() {
+    if (!ready || started) return;
+    started = true;
+    intro.classList.add('out');
+    setTimeout(function () {
+      intro.classList.add('gone');
+      document.body.classList.remove('locked');
+      window.scrollTo(0, 0);
+    }, total + 700);
+  }
+
+  window.addEventListener('wheel', function (e) { if (e.deltaY > 0) leave(); }, { passive: true });
+  var y0 = null;
+  window.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (y0 !== null && y0 - e.touches[0].clientY > 24) leave();
+  }, { passive: true });
+  window.addEventListener('keydown', function (e) {
+    if (['ArrowDown', 'PageDown', ' ', 'End'].indexOf(e.key) > -1) { e.preventDefault(); leave(); }
+  });
+  document.getElementById('cue').addEventListener('click', leave);
+})();
+</script>
+</body>
+</html>
