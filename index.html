@@ -89,6 +89,45 @@ body.locked { overflow: hidden; height: 100%; }
   transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.6, 0, 0.8, 0.4);
 }
 
+/* theme toggle: pure-CSS sun (light mode) and moon (dark mode) */
+.theme {
+  position: fixed; z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  right: 1.25rem;
+  width: 2.75rem; height: 2.75rem; padding: 0; margin: 0;
+  display: grid; place-items: center;
+  background: none; border: 0; cursor: pointer; color: var(--fg);
+  -webkit-tap-highlight-color: transparent;
+}
+.theme:focus-visible { outline: 1.5px solid var(--fg); outline-offset: 4px; border-radius: 50%; }
+.theme .ico {
+  position: relative; width: 1.35rem; height: 1.35rem;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.theme:hover .ico { transform: rotate(20deg); }
+
+/* sun: core disc plus a ring of rays, shown in light mode */
+.theme .sun::before {
+  content: ""; position: absolute; inset: 28%; border-radius: 50%;
+  background: var(--fg);
+}
+.theme .sun::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(var(--fg) 0deg 14deg, transparent 14deg 45deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 0 66%, #000 70% 100%);
+          mask: radial-gradient(closest-side, transparent 0 66%, #000 70% 100%);
+}
+
+/* moon: uploaded moon PNG with colors inverted (white stroke on dark mode) */
+.theme .moon {
+  width: 1.6rem; height: 1.6rem;
+  background: url("data:image/png;base64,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") center / contain no-repeat;
+  transform: rotate(-12deg);
+}
+.theme:hover .moon { transform: rotate(-12deg) scale(1.08); }
+
+@media (prefers-reduced-motion: reduce) { .theme .ico { transition: none; } }
+
 /* scroll cue */
 .cue {
   position: absolute; left: 50%; transform: translateX(-50%);
@@ -122,6 +161,8 @@ body.locked { overflow: hidden; height: 100%; }
 </style>
 </head>
 <body class="locked">
+
+<button class="theme" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="ico sun" id="ico" aria-hidden="true"></span></button>
 
 <section id="intro" aria-label="Intro">
   <div class="line welcome" id="l1"></div>
@@ -194,6 +235,26 @@ body.locked { overflow: hidden; height: 100%; }
     if (['ArrowDown', 'PageDown', ' ', 'End'].indexOf(e.key) > -1) { e.preventDefault(); leave(); }
   });
   document.getElementById('cue').addEventListener('click', leave);
+
+  var themeBtn = document.getElementById('theme');
+  var root = document.documentElement;
+  function currentTheme() {
+    var attr = root.getAttribute('data-theme');
+    if (attr) return attr;
+    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function paintToggle() {
+    var dark = currentTheme() === 'dark';
+    var ico = document.getElementById('ico');
+    ico.className = 'ico ' + (dark ? 'moon' : 'sun');
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeBtn.setAttribute('aria-pressed', String(dark));
+  }
+  themeBtn.addEventListener('click', function () {
+    root.setAttribute('data-theme', currentTheme() === 'dark' ? 'light' : 'dark');
+    paintToggle();
+  });
+  paintToggle();
 })();
 </script>
 </body>
